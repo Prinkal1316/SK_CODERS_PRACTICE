@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var fruits=["apple","mango","grapes"];
+        console.log(fruits.toString()); //apple,mango,grapes
+        console.log(fruits.join());//apple,mango,grapes
+        console.log(fruits.join(""));//applemangograpes
+        console.log(fruits.join("-"));//apple-mango-grapes
+        console.log(fruits.pop());//grapes will remove and return
+        console.log("----------");
+        console.log(fruits);//['apple', 'mango'] after pop
+        console.log(fruits.push("gava","xyz","abc"));
+        console.log(fruits);// ['apple', 'mango', 'gava', 'xyz', 'abc']
+        console.log(fruits.shift());//apple remove first element and remove it
+        console.log(fruits.unshift("wex","uvw"));//6 add elements to the beginning and return new lenght
+        console.log(fruits);//['wex', 'uvw', 'mango', 'gava', 'xyz', 'abc']
+        delete fruits[1];
+        console.log(fruits);//['wex', empty, 'mango', 'gava', 'xyz', 'abc']
+        let name=["prinkal","parvati","gauri"];
+        let arr_new=fruits.concat(name);
+        console.log(arr_new);//['wex', empty, 'mango', 'gava', 'xyz', 'abc', 'prinkal', 'parvati', 'gauri'] add two array
+        console.log(arr_new.sort());//['abc', 'gauri', 'gava', 'mango', 'parvati', 'prinkal', 'wex', 'xyz', empty]
+        console.log(arr_new.splice(2,3,"a","b"));//['gava', 'mango', 'parvati']
+        console.log(arr_new);//['abc', 'gauri', 'a', 'b', 'prinkal', 'wex', 'xyz', empty]
+        console.log(arr_new.slice(1,4));//['gauri', 'a', 'b']
+
+
+
+    </script>
+</body>
+</html>

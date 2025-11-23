@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f2f6fc;
+    }
+    .calculator {
+      max-width: 420px;
+      margin: 60px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+    }
+    .num {
+      font-size: 20px;
+      padding: 12px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    .func{
+      font-size: 20px;
+      padding: 12px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    .operator{
+      font-size: 20px;
+      padding: 12px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    .result {
+      font-weight: bold;
+      background-color: #e9ecef;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h3 class="text-center text-primary mb-4">Calculator</h3>
+
+    <div class="mb-3">
+      <input type="text" id="num1" class="form-control" placeholder="Enter Number 1">
+    </div>
+    <div class="mb-3">
+      <input type="text" id="num2" class="form-control" placeholder="Enter Number 2">
+    </div>
+    <div class="mb-3">
+      <input type="text" id="result" class="form-control result" placeholder="Result" readonly>
+    </div>
+
+    <div class="text-center">
+      <div class="row g-2 mb-2">
+
+        <div class="col-3"><button class="btn btn-secondary w-100 num">7</button></div>
+        <div class="col-3"><button class="btn btn-secondary w-100 num">8</button></div>
+        <div class="col-3"><button class="btn btn-secondary w-100 num">9</button></div>
+        <div class="col-3"><button class="btn btn-danger w-100 operator">÷</button></div>
+
+        <div class="col-3"><button class="btn btn-secondary w-100 num">4</button></div>
+        <div class="col-3"><button class="btn btn-secondary w-100 num">5</button></div>
+        <div class="col-3"><button class="btn btn-secondary w-100 num">6</button></div>
+        <div class="col-3"><button class="btn btn-danger w-100 operator">×</button></div>
+
+        <div class="col-3"><button class="btn btn-secondary w-100 num">1</button></div>
+        <div class="col-3"><button class="btn btn-secondary w-100 num">2</button></div>
+        <div class="col-3"><button class="btn btn-secondary w-100 num">3</button></div>
+        <div class="col-3"><button class="btn btn-danger w-100 operator">−</button></div>
+
+        <div class="col-3"><button class="btn btn-secondary w-100 num">0</button></div>
+        <div class="col-3"><button class="btn btn-warning w-100 func" id="clear-btn">C</button></div>
+        <div class="col-3"><button class="btn btn-success w-100 func" id="equal">=</button></div>
+        <div class="col-3"><button class="btn btn-danger w-100 operator">+</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeInput = 'num1';
+    let operator = '';
+
+    const num1 = document.getElementById('num1');
+    const num2 = document.getElementById('num2');
+    const result = document.getElementById('result');
+    const clearBtn = document.getElementById('clear-btn');
+    const equalBtn = document.getElementById('equal');
+
+    num1.addEventListener('focus', () => activeInput = 'num1');
+    num2.addEventListener('focus', () => activeInput = 'num2');
+
+    
+    const numbers = document.querySelectorAll('.num');
+    numbers.forEach(button => {
+      button.addEventListener('click', function()  {
+        const activeField = document.getElementById(activeInput);
+        activeField.value += button.innerText;
+      });
+    });
+
+    const operators = document.querySelectorAll('.operator');
+    operators.forEach(button => {
+      button.addEventListener('click', function()  {
+        const op = button.innerText;
+        switch (op) {
+          case '+':
+           operator = '+'; 
+           break;
+          case '−':
+           operator = '-'; 
+           break;
+          case '×': 
+          operator = '*'; 
+          break;
+          case '÷':
+           operator = '/';
+            break;
+        }
+      });
+    });
+
+    equalBtn.addEventListener('click', function()  {
+      const n1 = parseFloat(num1.value);
+      const n2 = parseFloat(num2.value);
+      let resultValue;
+
+      switch (operator) {
+        case '+': 
+        resultValue = n1 + n2; 
+        break;
+        case '-':
+         resultValue = n1 - n2; 
+         break;
+        case '*':
+         resultValue = n1 * n2;
+          break;
+        case '/': 
+        resultValue = n2 !== 0 ? n1 / n2 : 'Error'; 
+        break;
+        default: 
+        alert('Please select an operator.');
+      }
+
+      result.value = resultValue;
+    });
+
+  
+    clearBtn.addEventListener('click', function() {
+      num1.value = '';
+      num2.value = '';
+      result.value = '';
+      activeInput = 'num1';
+      operator = '';
+      num1.focus();
+    });
+  </script>
+
+</body>
+</html>

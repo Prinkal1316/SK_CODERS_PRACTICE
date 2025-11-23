@@ -1,0 +1,74 @@
+body {
+      background-color: #f8f9fa;
+      font-family: sans-serif;
+    }
+    .hero {
+      background: url('https://via.placeholder.com/1600x800') center/cover no-repeat;
+      height: 80vh;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    
+    
+    .blog-post img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .sidebar {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .popular-post img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    .tag {
+      display: inline-block;
+      background: #eee;
+      padding: 5px 10px;
+      margin: 3px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+    .inspiration img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      margin: 5px;
+      border-radius: 4px;
+    }
+    .to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #333;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .back{
+        background: url('pexels-mery-amiri-2148226510-34552164.jpg') center/cover no-repeat;
+        height: 80vh;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+    }
+   

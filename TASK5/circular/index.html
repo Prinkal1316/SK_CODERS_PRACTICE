@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Moving Box</title>
+</head>
+<body>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .outer {
+        width: 300px;    
+        height: 300px;
+        border: 2px solid black;
+        margin: 20px;
+        position: relative;
+        background-color: rgb(229, 245, 15);
+    }
+    .inner {
+        width: 30px;     
+        height: 30px;
+        background: rgb(230, 11, 48);
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+    button {
+        padding: 12px 28px;
+        font-size: 17px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        background: rgb(96, 184, 224);
+        color: white;
+    }
+</style>
+
+<div class="outer" id="outerBox">
+    <div class="inner" id="innerBox"></div>
+</div>
+
+<div class="buttons">
+    <button onclick="play()">Play</button>
+    <button onclick="pause()">Pause</button>
+</div>
+
+<script>
+    const box = document.getElementById("innerBox");
+    const outer = document.getElementById("outerBox");
+
+    let x = 0, y = 0;
+    let speed = 2;
+    let direction = "right";
+    let intervalId = null;
+
+    function move() {
+
+       
+        const maxX = outer.offsetWidth - box.offsetWidth;
+        const maxY = outer.offsetHeight - box.offsetHeight;
+
+        if (direction === "right") {
+            x += speed;
+            if (x >= maxX) direction = "down";
+        }
+        else if (direction === "down") {
+            y += speed;
+            if (y >= maxY) direction = "left";
+        }
+        else if (direction === "left") {
+            x -= speed;
+            if (x <= 0) direction = "up";
+        }
+        else if (direction === "up") {
+            y -= speed;
+            if (y <= 0) {
+                direction = "right";
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        }
+
+        box.style.left = x + "px";
+        box.style.top = y + "px";
+    }
+
+    function play() {
+        if (!intervalId) {
+            intervalId = setInterval(move, 10);
+        }
+    }
+
+    function pause() {
+        clearInterval(intervalId);
+        intervalId = null;
+    }
+</script>
+
+</body>
+</html>
